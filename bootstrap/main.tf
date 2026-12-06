@@ -1,8 +1,11 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  account_id   = data.aws_caller_identity.current.account_id
-  repo         = "${var.github_owner}/${var.github_repo}"
+  account_id = data.aws_caller_identity.current.account_id
+  # 名前だけの形式 (repo:OWNER/REPO) と、数値 ID 付きの形式 (repo:OWNER@ID/REPO@ID) の両方に対応
+  repo = (var.github_owner_id != null && var.github_repo_id != null
+    ? "${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}"
+  : "${var.github_owner}/${var.github_repo}")
   state_bucket = "${var.project}-tfstate-${local.account_id}"
   oidc_arn     = var.existing_oidc_provider_arn != null ? var.existing_oidc_provider_arn : aws_iam_openid_connect_provider.github[0].arn
 
