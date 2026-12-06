@@ -53,6 +53,15 @@ terraform init
 terraform apply
 terraform output -raw gh_variable_commands   # 表示されたコマンドをリポジトリのフォルダで実行
 ```
+> **OIDC の sub の形式を確認してください。** 新しいリポジトリでは、sub が数値 ID 付きの「イミュータブル subject」になっていることがあります。
+> ```bash
+> gh api repos/OWNER/REPO/actions/oidc/customization/sub
+> # "use_immutable_subject": true なら、terraform.tfvars に github_owner_id / github_repo_id を指定する
+> gh api users/OWNER --jq .id
+> gh api repos/OWNER/REPO --jq .id
+> ```
+> 指定しないと、Actions で `Not authorized to perform sts:AssumeRoleWithWebIdentity` になります。
+
 > bootstrap の state (`bootstrap/terraform.tfstate`) は手元にだけ残ります。消さないでください。
 > アカウントに GitHub の OIDC プロバイダが既にある場合は `existing_oidc_provider_arn` を指定します。
 
