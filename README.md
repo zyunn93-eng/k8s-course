@@ -2,6 +2,15 @@
 
 アクセスキーを一切使わずに、GitHub Actions から AWS 上に Kubernetes (EKS) 環境を構築し、アプリをデプロイするまでの教材リポジトリです。
 
+## 解説動画 (YouTube)
+
+再生リスト: [GitHub Actions × OIDC × Terraform で EKS を作る](https://www.youtube.com/playlist?list=PLDiMXN1Vy_2o)
+
+| 回 | 内容 |
+|---|---|
+| 第1回 | [アクセスキーなしで AWS に入る (OIDC) と、イミュータブル subject の落とし穴](https://www.youtube.com/watch?v=0mBs_CP4MGA) |
+| 第2回 | Terraform の state を S3 で安全に管理する (準備中) |
+
 ```
 GitHub (PR) ──plan──▶  読み取り専用ロール ─┐
 GitHub (main) ─apply─▶ 管理ロール (承認制) ─┼─ OIDC ─▶ AWS: VPC / EKS / ECR
