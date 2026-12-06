@@ -1,0 +1,13 @@
+# EKS が AWS のロードバランサーを自動で作り、インターネットからアクセスできるようにする。
+# 注意: このロードバランサーは Terraform の管理外。terraform destroy の前に必ず消すこと
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-app
+spec:
+  type: LoadBalancer
+  selector:
+    app: demo-app
+  ports:
+    - port: 80
+      targetPort: 8080

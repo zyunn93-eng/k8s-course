@@ -1,0 +1,55 @@
+# アプリをビルドして ECR に push し、EKS にデプロイする
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "k8s/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        id: image
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${GITHUB_SHA::7}"
+          docker build --build-arg APP_VERSION="${GITHUB_SHA::7}" -t "$IMAGE" app
+          docker push "$IMAGE"
+          echo "uri=$IMAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to EKS
+        run: |
+          aws eks update-kubeconfig --name "${{ vars.EKS_CLUSTER_NAME }}"
+          sed -i "s|IMAGE_PLACEHOLDER|${{ steps.image.outputs.uri }}|" k8s/deployment.yaml
+          kubectl apply -n default -f k8s/
+          kubectl rollout status -n default deployment/demo-app --timeout=180s
+
+      - name: Show URL
+        run: |
+          for i in $(seq 1 30); do
+            HOST=$(kubectl get svc demo-app -n default -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+            [ -n "$HOST" ] && break
+            sleep 10
+          done
+          echo "## http://$HOST" >> "$GITHUB_STEP_SUMMARY"
+          echo "URL: http://$HOST (DNS が引けるまで数分かかることがあります)"

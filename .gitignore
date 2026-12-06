@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+crash.log
+*.tfvars
+!example.tfvars
+.terraform.lock.hcl.bak
+
+# 動画制作用の内部資料 (公開しない)
+course/
