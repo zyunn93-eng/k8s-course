@@ -9,7 +9,8 @@
 | 回 | 内容 |
 |---|---|
 | 第1回 | [アクセスキーなしで AWS に入る (OIDC) と、イミュータブル subject の落とし穴](https://www.youtube.com/watch?v=0mBs_CP4MGA) |
-| 第2回 | Terraform の state を S3 で安全に管理する (準備中) |
+| 第2回 | [Terraform の state を S3 で安全に管理する (use_lockfile)](https://youtu.be/ZJ3LTbjbMC4) |
+| 第3回 | PR で plan、マージで apply (準備中) |
 
 ```
 GitHub (PR) ──plan──▶  読み取り専用ロール ─┐
