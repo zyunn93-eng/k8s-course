@@ -19,6 +19,21 @@ variable "github_repo" {
   type        = string
 }
 
+# GitHub の OIDC トークンの sub が「イミュータブル subject」の形式
+# (repo:OWNER@OWNER_ID/REPO@REPO_ID:...) のリポジトリでは、両方の ID を指定する。
+# 確認: gh api repos/OWNER/REPO/actions/oidc/customization/sub
+variable "github_owner_id" {
+  description = "GitHub のユーザー / 組織の数値 ID (gh api users/OWNER --jq .id)"
+  type        = number
+  default     = null
+}
+
+variable "github_repo_id" {
+  description = "GitHub リポジトリの数値 ID (gh api repos/OWNER/REPO --jq .id)"
+  type        = number
+  default     = null
+}
+
 variable "github_environment" {
   description = "apply / destroy を承認制にする GitHub Environment の名前"
   type        = string
