@@ -12,6 +12,9 @@
 | 第2回 | [Terraform の state を S3 で安全に管理する (use_lockfile)](https://youtu.be/ZJ3LTbjbMC4) |
 | 第3回 | [PR で plan、マージで apply (承認付き Environment)](https://youtu.be/KWJ1uXx0OC8) |
 | 第4回 | [EKS のための VPC 設計 (サブネットの大きさ・NAT・タグ)](https://youtu.be/GDj2VDOwdXA) |
+| 第5回 | [Terraform で EKS クラスタを作る (承認して apply、kubectl get nodes まで)](https://youtu.be/MZSdqX4lGc0) |
+| 第6回 | [アプリを ECR に push して EKS にデプロイ (止まらずに切り替わる)](https://youtu.be/9n5zK0KXHvE) |
+| 第7回 | [EKS の後片付けと費用管理 (最終回)](https://youtu.be/_ixwZYAiRVQ) |
 
 ```
 GitHub (PR) ──plan──▶  読み取り専用ロール ─┐
