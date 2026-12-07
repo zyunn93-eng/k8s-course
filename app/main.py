@@ -15,7 +15,7 @@ class Handler(BaseHTTPRequestHandler):
             ctype = "text/plain"
         else:
             body = json.dumps({
-                "message": "Hello from EKS!",
+                "message": "Hello from EKS! (v2)",
                 "version": VERSION,
                 "pod": socket.gethostname(),
             }, ensure_ascii=False).encode()
