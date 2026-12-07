@@ -12,7 +12,7 @@ variable "region" {
 variable "kubernetes_version" {
   description = "EKS の Kubernetes バージョン。撮影前に EKS が標準サポートしているバージョンか確認すること"
   type        = string
-  default     = "1.35"
+  default     = "1.37"
 }
 
 variable "node_instance_types" {
